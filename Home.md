@@ -35,7 +35,7 @@ sarif2gl:
   stage: upload
   tags:
     - docker
-  image: sdl.registry.company.ru/sarif2gl:1.0
+  image: sdl.registry.company.org/sarif2gl:1.0
   script:
     - if [[ -z "$(ls -a ./*.sarif)" ]]; then exit 0; fi;
     - node sarif2gl.js *.sarif
