@@ -11,7 +11,18 @@ stages:
   - sast
   - upload
 
-...
+# ...
+
+tool:
+  # ...
+  stage: sast
+  script: ... -f sarif -o tool.sarif
+  artifacts:
+    paths:
+      - ${CI_PROJECT_DIR}/*.sarif
+    when: always
+
+# ...
 
 sarif2gl:
   rules:
