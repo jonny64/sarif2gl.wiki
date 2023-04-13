@@ -1,6 +1,10 @@
 `sarif2gl` is a tool designed to deliver [SAST](https://docs.gitlab.com/ee/user/application_security/sast) results to [gitlab](https://about.gitlab.com) [merge requests](https://docs.gitlab.com/ee/user/project/merge_requests) discussions
 
-Usage:
+## Installation
+
+Due to the usage of `fetch`, [Node.js](https://nodejs.org) version 18 is currently required
+
+## Usage
 
 `.gitlab-ci.yml`:
 
