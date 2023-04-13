@@ -1,4 +1,4 @@
-`sarif2gl` is a tool designed to deliver [SAST](https://docs.gitlab.com/ee/user/application_security/sast) results to [gitlab](https://about.gitlab.com) [merge requests](https://docs.gitlab.com/ee/user/project/merge_requests) discussions
+`sarif2gl` is a tool designed to deliver [SAST](https://docs.gitlab.com/ee/user/application_security/sast) results to [gitlab](https://about.gitlab.com) [merge requests](https://docs.gitlab.com/ee/user/project/merge_requests) discussions via [API](https://docs.gitlab.com/ee/api/rest/index.html#personalprojectgroup-access-tokens)
 
 given a list of SAST results in [sarif](http://docs.oasis-open.org/sarif/sarif/v2.0/csprd01/sarif-v2.0-csprd01.html) files
 * if any non-supressed finding is found, it will post a discussion thread
