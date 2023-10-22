@@ -7,7 +7,7 @@ given a list of SAST results in [sarif](http://docs.oasis-open.org/sarif/sarif/v
 
 # Installation
 
-Due to the usage of `fetch`, [Node.js](https://nodejs.org) version 18 is currently required
+[Node.js](https://nodejs.org) version 18 is required
 
 # Usage
 
