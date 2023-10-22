@@ -54,6 +54,6 @@ sarif2gl:
 
 | to | run
 |--- |---
-| run tests with coverage | `node --test`
+| run tests with coverage | `node --test --experimental-test-coverage`
 | make coverage report | `NODE_V8_COVERAGE=./coverage node --test --experimental-test-coverage`<br>`npx -y c8 report --temp-directory ./coverage --reporter html`
 | see coverage report for master branch | https://jonny64.github.io/sarif2gl
