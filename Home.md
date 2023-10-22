@@ -5,11 +5,11 @@ given a list of SAST results in [sarif](http://docs.oasis-open.org/sarif/sarif/v
 * if one already exists, it will edit the discussion thread's first note
 * if all findings are cleared, the thread will be resolved
 
-## Installation
+# Installation
 
 Due to the usage of `fetch`, [Node.js](https://nodejs.org) version 18 is currently required
 
-## Usage
+# Usage
 
 `.gitlab-ci.yml`:
 
@@ -49,3 +49,12 @@ sarif2gl:
     - if [[ -z "$(ls -a ./*.sarif)" ]]; then exit 0; fi;
     - node sarif2gl.js *.sarif
 ```
+
+# Developing
+
+| to do | run
+|--- |---
+| run tests | `node --test`
+| make coverage | `node --test --experimental-test-coverage`
+| make cov report | NODE_V8_COVERAGE=./coverage node --test --experimental-test-coverage<br>`npx -y c8 report --temp-directory ./coverage --reporter html`
+| see cov report for master | https://jonny64.github.io/sarif2gl
