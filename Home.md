@@ -3,7 +3,7 @@
 given a list of SAST results in [sarif](http://docs.oasis-open.org/sarif/sarif/v2.0/csprd01/sarif-v2.0-csprd01.html) files in a MR pipeline enviroment:
 * if any non-supressed finding is found, it will post a discussion thread
 * if one already exists, it will edit the discussion thread's first note
-* if all findings are cleared, the thread will be resolved
+* if all findings are cleared or [suppressed](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html#_Toc141790911), the thread will be resolved
 
 # Installation
 
