@@ -9,6 +9,8 @@ following sections are parsed and merged across all input sarif in one discussio
 * `runs.results`
 * `invocations.toolExecutionNotifications`
 
+`sarif2gl` exit code is always zero, unless there was some error during discussion `POST`
+
 # Installation
 
 [Node.js](https://nodejs.org) version 18 is required
