@@ -5,7 +5,9 @@ given a list of SAST results in multiple [sarif](http://docs.oasis-open.org/sari
 * if one already exists, it will edit the discussion thread's first note
 * if all findings are cleared or [suppressed](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html#_Toc141790911), the thread will be resolved
 
-currently only `runs.results` and `invocations.toolExecutionNotifications` sarif sections are parsed.
+following sections are parsed and merged across all input sarif in one discussion note:
+* `runs.results`
+* `invocations.toolExecutionNotifications`
 
 # Installation
 
