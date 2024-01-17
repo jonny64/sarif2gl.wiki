@@ -5,6 +5,8 @@ given a list of SAST results in multiple [sarif](http://docs.oasis-open.org/sari
 * if one already exists, it will edit the discussion thread's first note
 * if all findings are cleared or [suppressed](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html#_Toc141790911), the thread will be resolved
 
+Currently only `runs.results` and `invocations.toolExecutionNotifications` sarif section are converted.
+
 # Installation
 
 [Node.js](https://nodejs.org) version 18 is required
@@ -17,21 +19,20 @@ given a list of SAST results in multiple [sarif](http://docs.oasis-open.org/sari
 
 stages:
   - build
-  - sast
-  - upload
 
 # ...
 
 tool:
   # ...
-  stage: sast
+  # use .pre stage to run before all stages
+  stage: .pre
   script: ... -f sarif -o tool.sarif
   artifacts:
     paths:
       - ${CI_PROJECT_DIR}/*.sarif
     when: always
 
-# ...
+# ...build
 
 sarif2gl:
   rules:
@@ -41,7 +42,8 @@ sarif2gl:
   interruptible: true
   variables:
     GIT_STRATEGY: none
-  stage: upload
+  # use .post stage to run after all stages
+  stage: .post
   tags:
     - docker
   image: sdl.registry.company.org/sarif2gl:1.0
