@@ -37,8 +37,6 @@ tool:
 sarif2gl:
   rules:
     - if: $CI_MERGE_REQUEST_IID
-      when: always
-    - when: never
   interruptible: true
   variables:
     GIT_STRATEGY: none
