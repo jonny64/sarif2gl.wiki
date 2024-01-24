@@ -16,8 +16,10 @@ following sections are parsed and merged across all input sarif in one discussio
 [Node.js](https://nodejs.org) version 18 is required
 
 # Usage
-
-`.gitlab-ci.yml`:
+create `sdl_bot` user and his access token (`SDL_BOT_TOKEN`, rights scope: `api`), then in target project
+* [define](https://docs.gitlab.com/ee/ci/variables/#define-a-cicd-variable-in-the-ui) `SDL_BOT_TOKEN` enviroment variable
+* include `sdl_bot` into target project with access level `Reporter`
+* add to `.gitlab-ci.yml`:
 
 ```
 
