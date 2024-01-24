@@ -46,7 +46,8 @@ sarif2gl:
   stage: .post
   tags:
     - docker
-  image: sdl.registry.company.org/sarif2gl:1.0
+  # node:18-alpine with sarif2gl.js
+  image: sdl.registry.company.local/sarif2gl:1.0.0
   script:
     - if [[ -z "$(ls -a ./*.sarif)" ]]; then exit 0; fi;
     - node sarif2gl.js *.sarif
