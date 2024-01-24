@@ -5,12 +5,6 @@ given a list of SAST results in multiple [sarif](http://docs.oasis-open.org/sari
 * if one already exists, it will edit the discussion thread's first note
 * if all findings are cleared or [suppressed](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html#_Toc141790911), the thread will be resolved
 
-following sections are parsed and merged across all input sarif in one discussion note:
-* `runs.results`
-* `invocations.toolExecutionNotifications`
-
-`sarif2gl` exit code is always zero, unless there was some error during discussion `POST`
-
 # Installation
 
 [Node.js](https://nodejs.org) version 18 is required
@@ -58,7 +52,13 @@ sarif2gl:
     - node sarif2gl.js *.sarif
 ```
 * create MR: now `sdl_bot` will post a discussion thread if any non-supressed warning is found in input `.sarif`
-* update MR: now `sdl_bot` will edit the discussion thread's first note, or resolve the thread if none found
+* update MR: now `sdl_bot` will edit the discussion thread's first note, or resolve the thread if no warnings found
+
+following sections are parsed and merged across all input sarif in one discussion note:
+* `runs.results`
+* `invocations.toolExecutionNotifications`
+
+`sarif2gl` exit code is always zero, unless there was some error during discussion `POST`
 
 # Developing
 
