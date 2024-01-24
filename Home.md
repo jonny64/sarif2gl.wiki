@@ -12,7 +12,7 @@ given a list of SAST results in multiple [sarif](http://docs.oasis-open.org/sari
 # Usage
 create `sdl_bot` user and his access token (`SDL_BOT_TOKEN`, rights scope: `api`), then in target project
 * [define](https://docs.gitlab.com/ee/ci/variables/#define-a-cicd-variable-in-the-ui) `SDL_BOT_TOKEN` enviroment variable
-* include `sdl_bot` into target project with access level `Reporter`
+* [add](https://docs.gitlab.com/ee/user/project/members/#add-users-to-a-project) `sdl_bot` to project members as a `Reporter`
 * add to `.gitlab-ci.yml`:
 
 ```
