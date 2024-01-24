@@ -57,7 +57,8 @@ sarif2gl:
     - if [[ -z "$(ls -a ./*.sarif)" ]]; then exit 0; fi;
     - node sarif2gl.js *.sarif
 ```
-* create MR, now `sdl_bot` will post a discussion thread if any non-supressed warning is found in input `.sarif`
+* create MR: now `sdl_bot` will post a discussion thread if any non-supressed warning is found in input `.sarif`
+* update MR: now `sdl_bot` will edit the discussion thread's first note, or resolve the thread if none found
 
 # Developing
 
