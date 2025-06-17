@@ -14,11 +14,13 @@ $ sarif2gl *.sarif
 ```
 
 # Usage
-create `sdl_bot` user and his access token (`SDL_BOT_TOKEN`, rights scope: `api`), then in target project
-* [define](https://docs.gitlab.com/ee/ci/variables/#define-a-cicd-variable-in-the-ui) `SDL_BOT_TOKEN` enviroment variable
+* create `sdl_bot` user
+* create `sdl_bot` access token (https://gitlab.local/admin/users/sdl_bot/impersonation_tokens: `SDL_BOT_TOKEN`, rights scope: `api`)
+
+in target project
+* [define](https://docs.gitlab.com/ee/ci/variables/#define-a-cicd-variable-in-the-ui) `SDL_BOT_TOKEN` enviroment variable (this is NOT ci job token)
 * [add](https://docs.gitlab.com/ee/user/project/members/#add-users-to-a-project) `sdl_bot` to project members as a `Reporter`
 * add to `.gitlab-ci.yml`:
-
 ```
 
 stages:
