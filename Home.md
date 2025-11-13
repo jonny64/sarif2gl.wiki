@@ -11,6 +11,7 @@ given a list of SAST results in multiple [sarif](https://docs.oasis-open.org/sar
 ```
 $ npm i -g sarif2gl
 $ sarif2gl *.sarif
+$ sarif2gl *.sarif *.md
 ```
 
 # Usage
@@ -59,9 +60,16 @@ sarif2gl:
 * create MR: now `sdl_bot` will post a discussion thread if any non-suppressed warning is found in input `.sarif`
 * update MR: now `sdl_bot` will edit the discussion thread's first note, or resolve the thread if no warnings found
 
-following sections are parsed and merged across all input sarif in one discussion note:
-* `runs.results`
-* `invocations.toolExecutionNotifications`
+following sections are parsed and merged across all input files in one discussion note:
+* `runs.results` from `.sarif` files
+* `invocations.toolExecutionNotifications` from `.sarif` files
+* raw content from `.md` files (passed as-is)
+
+## SARIF2GL_SKIP_UNCHANGED behavior
+
+when `SARIF2GL_SKIP_UNCHANGED` is enabled, only findings in changed files are reported. this affects:
+* SARIF findings: filtered by `t.src` (file path)
+* markdown items: removed
 
 `sarif2gl` exit code is always zero, unless there was some error during discussion `POST`
 
