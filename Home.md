@@ -1,7 +1,7 @@
 `sarif2gl` is a tool designed to deliver [SAST](https://docs.gitlab.com/ee/user/application_security/sast) results to [gitlab](https://about.gitlab.com) [merge request](https://docs.gitlab.com/ee/user/project/merge_requests) discussions via [API](https://docs.gitlab.com/ee/api/rest/index.html#personalprojectgroup-access-tokens)
 
-given a list of SAST results in multiple [sarif](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html) files in a MR pipeline enviroment:
-* if any non-supressed finding is found, it will post a discussion thread
+given a list of SAST results in multiple [sarif](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html) files in a MR pipeline environment:
+* if any non-suppressed finding is found, it will post a discussion thread
 * if one already exists, it will edit the discussion thread's first note
 * if all findings are cleared or [suppressed](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html#_Toc141790911), the thread will be resolved
 
@@ -18,7 +18,7 @@ $ sarif2gl *.sarif
 * create `sdl_bot` access token: https://gitlab.local/admin/users/sdl_bot/impersonation_tokens: `SDL_BOT_TOKEN`, rights scope: `api`
 
 in target project
-* [define](https://docs.gitlab.com/ee/ci/variables/#define-a-cicd-variable-in-the-ui) `SDL_BOT_TOKEN` enviroment variable (this is NOT ci job token)
+* [define](https://docs.gitlab.com/ee/ci/variables/#define-a-cicd-variable-in-the-ui) `SDL_BOT_TOKEN` environment variable (this is NOT ci job token)
 * [add](https://docs.gitlab.com/ee/user/project/members/#add-users-to-a-project) `sdl_bot` to project members as a `Reporter`
 * add to `.gitlab-ci.yml`:
 ```
@@ -56,7 +56,7 @@ sarif2gl:
     - if [[ -z "$(ls -a ./*.sarif)" ]]; then exit 0; fi;
     - node sarif2gl.js *.sarif
 ```
-* create MR: now `sdl_bot` will post a discussion thread if any non-supressed warning is found in input `.sarif`
+* create MR: now `sdl_bot` will post a discussion thread if any non-suppressed warning is found in input `.sarif`
 * update MR: now `sdl_bot` will edit the discussion thread's first note, or resolve the thread if no warnings found
 
 following sections are parsed and merged across all input sarif in one discussion note:
